@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <title>Tarifler</title>
+    <meta name="description" content="Denenecek ve tekrar yapılacak tarifler."/>
+    <meta name="author" content="Soner Eker"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <link rel="preload" href="/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
+    <link rel="stylesheet" href="/fonts/inter/inter.css"/>
+    <link rel="stylesheet" href="/styles/site.css"/>
+    <style>
+        .page { gap: 32px; }
+        .search { position: relative; }
+        .search .icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+        .search input {
+            width: 100%; height: 46px; padding: 0 16px 0 42px;
+            font: inherit; color: var(--fg);
+            background: transparent; border: 1px solid var(--line); border-radius: 999px;
+            -webkit-appearance: none; appearance: none;
+        }
+        .search input::placeholder { color: var(--muted); opacity: 1; }
+        .search input:hover { border-color: var(--muted); }
+        .search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+        .list a { grid-template-columns: 1fr auto; }
+        .list .desc { grid-column: 1 / -1; }
+        .empty { color: var(--muted); }
+    </style>
+</head>
+<body>
+<main class="page">
+    <header>
+        <h1 class="intro">Tarifler</h1>
+    </header>
+
+    <div class="search" role="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="ara" placeholder="Tarif veya malzeme ara" aria-label="Tarif veya malzeme ara" autocomplete="off"/>
+    </div>
+
+    <section aria-label="Tarif listesi">
+        <!-- data-ara: aramada eşleşen, listede görünmeyen kelimeler -->
+        <ul class="list" id="liste">
+            <li data-ara="iyotsuz tuz fermente glütensiz ara öğün">
+                <a href="/tarifler/kirmizi-lahana-tursusu">
+                    <span class="name">Kırmızı lahana turşusu</span>
+                    <span class="domain">7–10 gün</span>
+                    <span class="desc">Elmalı, doğal fermente.</span>
+                </a>
+            </li>
+        </ul>
+        <p class="empty" id="bos" role="status"></p>
+    </section>
+</main>
+
+<script>
+{
+    // "tursu" yazınca "turşu", "kirmizi" yazınca "kırmızı" da bulunur.
+    const sade = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+    const ara = document.getElementById('ara');
+    const bos = document.getElementById('bos');
+    const tarifler = [...document.querySelectorAll('#liste li')].map(li => ({ li, metin: sade(li.textContent + ' ' + li.dataset.ara) }));
+    const filtrele = () => {
+        const kelimeler = sade(ara.value).split(/\s+/).filter(Boolean);
+        let bulunan = 0;
+        for (const t of tarifler) {
+            t.li.hidden = !kelimeler.every(k => t.metin.includes(k));
+            if (!t.li.hidden) bulunan++;
+        }
+        bos.textContent = bulunan ? '' : 'Eşleşen tarif yok.';
+    };
+    ara.addEventListener('input', filtrele);
+    filtrele();
+}
+</script>
+</body>
+</html>
