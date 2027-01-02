@@ -2,7 +2,7 @@ const PRODUCTS = {
   yas: ['Yaş Tatlı Maya', 'kavanoz', 300],
   kuru: ['Kuru Tatlı Maya', 'kavanoz', 300],
 };
-const DELIVERY = 60;
+const WHATSAPP = '905356884785';
 const KEY = 'ekmekvemaya-sepet';
 
 const $ = (id) => document.getElementById(id);
@@ -53,9 +53,12 @@ function render() {
       : '<p>Sepetin boş. Yaş ya da kuru maya ekle.</p>';
   }
   if ($('ozet')) {
-    const delivery = $('t1').checked ? DELIVERY : 0;
+    for (const id of ['adres', 'ilce', 'il']) {
+      $(id).disabled = !$('t1').checked;
+      $(id).parentElement.hidden = $(id).disabled;
+    }
     $('ozet').innerHTML = ls.length
-      ? ls.map((l) => lineHtml(l, false)).join('') + sumHtml('Ara toplam', total) + sumHtml('Teslimat', delivery) + sumHtml('Toplam', total + delivery)
+      ? ls.map((l) => lineHtml(l, false)).join('') + sumHtml('Toplam', total) + ($('t1').checked ? '<p>Teslimat ücreti dahil değildir.</p>' : '')
       : '<p>Sepetin boş. <a href="./#mayalar">Mayalara bak</a></p>';
     $('gonder').disabled = !ls.length;
   }
@@ -94,9 +97,26 @@ document.addEventListener('click', (e) => {
 });
 
 $('odeme')?.addEventListener('change', render);
+function orderText() {
+  const ls = lines();
+  const val = (id) => $(id).value.trim();
+  const delivery = $('t1').checked;
+  return [
+    'Merhaba, sipariş vermek istiyorum.',
+    '',
+    ...ls.map((l) => `${l.n} x ${l.name} (${l.size}): ${tl(l.sum)}`),
+    `Toplam: ${tl(ls.reduce((t, l) => t + l.sum, 0))}${delivery ? ' (teslimat hariç)' : ''}`,
+    '',
+    `Ad soyad: ${val('ad')}`,
+    delivery ? `Adrese teslim: ${val('adres')}, ${val('ilce')} / ${val('il')}` : 'Elden teslim alacağım',
+  ].join('\n');
+}
+
 $('odeme')?.addEventListener('submit', (e) => {
   e.preventDefault();
-  $('bilgi').textContent = 'Bu bir tasarım önizlemesi. Sipariş alınmadı, bilgilerin gönderilmedi.';
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderText())}`;
+  $('bilgi').innerHTML = `Siparişin bize ulaşması için WhatsApp'ta mesajı gönder. <a href="${url}" target="_blank" rel="noopener">WhatsApp açılmadıysa buraya dokun</a>`;
+  window.open(url, '_blank');
 });
 window.addEventListener('pageshow', () => {
   load();
