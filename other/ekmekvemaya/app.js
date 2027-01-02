@@ -1,6 +1,6 @@
 const PRODUCTS = {
-  yas: ['Yaş Tatlı Maya', '42 g kalıp', 25],
-  kuru: ['Kuru Tatlı Maya', '100 g paket', 120],
+  yas: ['Yaş Tatlı Maya', 'kavanoz', 25],
+  kuru: ['Kuru Tatlı Maya', 'kutu', 120],
 };
 const DELIVERY = 60;
 const KEY = 'ekmekvemaya-sepet';
