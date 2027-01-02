@@ -1,17 +1,6 @@
 const PRODUCTS = {
-  koy: ['Ekşi mayalı köy ekmeği', '900 g', 160],
-  siyez: ['Siyez ekmeği', '800 g', 210],
-  cavdar: ['Çavdar ekmeği', '750 g', 190],
-  bugday: ['Tam buğday tava ekmeği', '700 g', 150],
-  baget: ['Ekşi mayalı baget', '300 g', 80],
-  kavanoz: ['Canlı ekşi maya', '250 g kavanoz', 180],
-  kuru: ['Kuru ekşi maya', '100 g paket', 120],
-  yas: ['Yaş maya', '42 g kalıp', 25],
-};
-const YEASTS = {
-  y_canli: [0.2, 'Oda sıcaklığında 4–6 saat kabart, sonra bir gece buzdolabında beklet.'],
-  y_kuru: [0.05, 'Önce ılık suyla canlandır, sonra hamuru 8–12 saat mayalandır.'],
-  y_yas: [0.03, 'Ilık bir yerde 1–2 saat kabart, aynı gün pişir.'],
+  yas: ['Yaş Tatlı Maya', '42 g kalıp', 25],
+  kuru: ['Kuru Tatlı Maya', '100 g paket', 120],
 };
 const DELIVERY = 60;
 const KEY = 'ekmekvemaya-sepet';
@@ -19,13 +8,12 @@ const KEY = 'ekmekvemaya-sepet';
 const $ = (id) => document.getElementById(id);
 const tl = (n) => `${n.toLocaleString('tr-TR')} ₺`;
 
-// Keys look like "koy" or "koy:sliced"
 let cart = {};
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY)) || {};
     cart = Object.fromEntries(
-      Object.entries(saved).filter(([k, n]) => Object.hasOwn(PRODUCTS, k.split(':')[0]) && Number.isInteger(n) && n > 0),
+      Object.entries(saved).filter(([k, n]) => Object.hasOwn(PRODUCTS, k) && Number.isInteger(n) && n > 0),
     );
   } catch {
     cart = {};
@@ -33,10 +21,9 @@ function load() {
 }
 
 const lines = () =>
-  Object.entries(cart).map(([key, n]) => {
-    const [id, cut] = key.split(':');
+  Object.entries(cart).map(([id, n]) => {
     const [name, size, price] = PRODUCTS[id];
-    return { key, id, n, size, name: cut === 'sliced' ? `${name}, dilimlenmiş` : name, sum: n * price };
+    return { id, n, name, size, sum: n * price };
   });
 
 function change(key, by) {
@@ -51,7 +38,7 @@ function change(key, by) {
 
 const lineHtml = (l, controls) => `<div class="line"><img src="img/${l.id}.webp" alt=""><div><b>${l.name}</b>${
   controls
-    ? `<span class="qty"><button type="button" data-by="-1" data-key="${l.key}" aria-label="${l.name}, azalt">−</button><span>${l.n}</span><button type="button" data-by="1" data-key="${l.key}" aria-label="${l.name}, artır">+</button></span>`
+    ? `<span class="qty"><button type="button" data-by="-1" data-key="${l.id}" aria-label="${l.name}, azalt">−</button><span>${l.n}</span><button type="button" data-by="1" data-key="${l.id}" aria-label="${l.name}, artır">+</button></span>`
     : `${l.n} adet, ${l.size}`
 }</div><span class="num">${tl(l.sum)}</span></div>`;
 const sumHtml = (label, n) => `<div class="sum"><span>${label}</span><span class="num">${tl(n)}</span></div>`;
@@ -63,33 +50,22 @@ function render() {
   if ($('satirlar')) {
     $('satirlar').innerHTML = ls.length
       ? ls.map((l) => lineHtml(l, true)).join('') + sumHtml('Ara toplam', total) + '<a class="go" href="odeme.html">Siparişi tamamla</a>'
-      : '<p>Sepetin boş. Raftan bir ekmek ya da maya ekle.</p>';
+      : '<p>Sepetin boş. Yaş ya da kuru maya ekle.</p>';
   }
   if ($('ozet')) {
     const delivery = $('t1').checked ? DELIVERY : 0;
     $('ozet').innerHTML = ls.length
       ? ls.map((l) => lineHtml(l, false)).join('') + sumHtml('Ara toplam', total) + sumHtml('Teslimat', delivery) + sumHtml('Toplam', total + delivery)
-      : '<p>Sepetin boş. <a href="./#ekmekler">Ekmeklere bak</a></p>';
+      : '<p>Sepetin boş. <a href="./#mayalar">Mayalara bak</a></p>';
     $('gonder').disabled = !ls.length;
   }
-}
-
-function updateCalculator() {
-  const flour = Number($('un').value);
-  const [ratio, time] = YEASTS[document.querySelector('[data-pick][aria-pressed=true]').dataset.pick];
-  const g = (n) => `${Math.round(n).toLocaleString('tr-TR')} g`;
-  $('un-g').textContent = flour.toLocaleString('tr-TR');
-  $('maya-g').textContent = g(flour * ratio);
-  $('su-g').textContent = g(flour * 0.68);
-  $('tuz-g').textContent = g(flour * 0.02);
-  $('sure').textContent = time;
 }
 
 let qty = 1;
 function setQty(n) {
   qty = Math.max(1, n);
   $('adet').textContent = qty;
-  $('fiyat').textContent = tl(PRODUCTS.koy[2] * qty);
+  $('fiyat').textContent = tl(PRODUCTS[$('ekle').dataset.id][2] * qty);
 }
 
 document.addEventListener('click', (e) => {
@@ -108,20 +84,15 @@ document.addEventListener('click', (e) => {
     dialog.showModal();
   } else if ('close' in b.dataset) {
     dialog.close();
-  } else if (b.dataset.pick) {
-    b.parentElement.querySelectorAll('[data-pick]').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    if ($('un')) updateCalculator();
   } else if (b.id === 'az' || b.id === 'cok') {
     setQty(qty + (b.id === 'cok' ? 1 : -1));
   } else if (b.id === 'ekle') {
-    const sliced = document.querySelector('[data-pick=sliced]').getAttribute('aria-pressed') === 'true';
-    change(sliced ? 'koy:sliced' : 'koy', qty);
+    change(b.dataset.id, qty);
     setQty(1);
     dialog.showModal();
   }
 });
 
-$('un')?.addEventListener('input', updateCalculator);
 $('odeme')?.addEventListener('change', render);
 $('odeme')?.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -133,4 +104,3 @@ window.addEventListener('pageshow', () => {
 });
 load();
 render();
-if ($('un')) updateCalculator();

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Ekmek ve Maya</title>
-<meta name="description" content="Ekşi mayalı ekmekler ve mayalar.">
+<meta name="description" content="Geleneksel Anadolu ekmek mayası: Yaş Tatlı Maya ve Kuru Tatlı Maya.">
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Young+Serif&amp;display=swap">
 <style>
@@ -26,133 +26,61 @@ dialog h2{margin:0;font:400 30px/1.2 'Young Serif',Georgia,serif}
 .qty button{width:44px;height:44px;border:0;background:transparent;color:#40200b;font:600 20px/1 Figtree,sans-serif;cursor:pointer}
 .go{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:6px;background:#5a2a0c;color:#fff;font-weight:600;text-decoration:none}.go:hover{color:#fff;filter:brightness(1.12)}
 button:disabled{opacity:.5;cursor:not-allowed}
-[data-pick]{background:transparent;color:#5a2a0c}[data-pick][aria-pressed=true]{background:#5a2a0c;color:#fff}[data-pick^=y_]{color:#fff}[data-pick^=y_][aria-pressed=true]{background:#f2b04e;color:#40200b}
 </style>
 </head>
 <body>
 <div style="background: #ffffff; color: #40200b; font: 400 17px/1.55 Figtree, system-ui, sans-serif; overflow-x: clip">
-<p style="margin: 0; padding: 8px 16px; background: #40200b; color: #ffffff; text-align: center; font-size: 15px">Tasarım önizlemesi: ürünler ve fiyatlar örnektir, sipariş alınmaz.</p>
+<p style="margin: 0; padding: 8px 16px; background: #40200b; color: #ffffff; text-align: center; font-size: 15px">Tasarım önizlemesi: fiyatlar ve gramajlar örnektir, sipariş alınmaz.</p>
 <header style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 36px">
 <a href="#ust" id="ust" style="display: block; flex: none"><img src="img/logo.webp" alt="Ekmek ve Maya, ana sayfa" style="display: block; width: 104px; height: auto"></a>
-<nav class="nav" aria-label="Ana menü" style="flex: 1 1 300px; display: flex; gap: 32px"><a href="#ekmekler" style="text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">Ekmekler</a><a href="#mayalar" style="text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">Mayalar</a><a href="#olcu" style="text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">Maya ölçüsü</a></nav>
+<nav class="nav" aria-label="Ana menü" style="flex: 1 1 300px; display: flex; gap: 12px 32px"><a href="yas-tatli-maya.html" style="text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">Yaş Tatlı Maya</a><a href="kuru-tatli-maya.html" style="text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">Kuru Tatlı Maya</a><a href="#kullanim" style="text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">Kullanım</a></nav>
 <button type="button" data-open style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; margin-left: auto">Sepet (<span data-count>0</span>)</button>
 </header>
 <main>
 <section style="background: #f2b04e; overflow: hidden">
-<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px">
 <div style="flex: 1 1 340px; padding: clamp(40px, 6vw, 96px) 0 clamp(28px, 6vw, 96px)">
-<h1 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(42px, 5.4vw, 74px); line-height: 1.02; text-wrap: balance">Ekmeği bizden, mayası da</h1>
-<p style="margin: 20px 0 28px; font-size: 19px; max-width: 30em">Ekşi mayalı ekmekleri fırından hazır al. Ya da mayayı al, kendi ekmeğini evde yap.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="#ekmekler" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">Ekmekleri gör</a><a href="#mayalar" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; background: transparent; color: #5a2a0c; border: 2px solid #5a2a0c">Mayaları gör</a></div>
+<h1 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(42px, 5.2vw, 70px); line-height: 1.04; text-wrap: balance">Geleneksel Anadolu ekmek mayası</h1>
+<p style="margin: 20px 0 28px; font-size: 19px; max-width: 28em">Ekmeğini evde tatlı mayayla yap. Yaş ya da kuru, hangisi elinin altında dursun istersen.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="#mayalar" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">Mayaları gör</a><a href="#kullanim" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; background: transparent; color: #5a2a0c; border: 2px solid #5a2a0c">Nasıl kullanılır?</a></div>
 </div>
-<div style="flex: 1.5 1 340px; align-self: flex-end"><img src="img/hero.webp" alt="Unlu, çizikli büyük bir köy ekmeği" style="display: block; width: 128%; max-width: none; height: auto; margin: clamp(0px, 3vw, 40px) 0 -5%"></div>
+<div style="flex: 1.35 1 340px; padding: clamp(0px, 3vw, 40px) 0"><img src="img/hero.webp" alt="Büyük bir köy ekmeğinin önünde kuru maya paketi ve yaş maya kalıbı" style="display: block; width: 100%; height: auto"></div>
 </div>
 </section>
-<section id="ekmekler" style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 80px)">
-<h2 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.08">Ekmekler</h2>
-<div tabindex="0" role="group" aria-label="Ürün rafı" style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr); overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 8px">
-<article style="scroll-snap-align: start; display: flex; flex-direction: column">
-<div style="height: 216px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 14px solid #5a2a0c"><a href="urun.html" aria-label="Ekşi mayalı köy ekmeği, ürün sayfası" style="display: flex; justify-content: center; align-items: flex-end"><img src="img/koy.webp" alt="Çizikli köy ekmeği" style="display: block; max-width: 84%; max-height: 190px; width: auto; height: auto"></a></div>
-<div style="padding: 18px 20px 0 0; display: flex; flex-direction: column; flex: 1; gap: 4px">
-<h3 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2"><a href="urun.html" style="color: #40200b; text-decoration: none">Ekşi mayalı köy ekmeği</a></h3>
-<p style="margin: 0; font-size: 15px; color: #6b3f1e">Kalın kabuk, açık gözenek</p>
-<p style="margin: auto 0 0; padding-top: 12px; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px">160 ₺</span><span style="font-size: 15px; color: #6b3f1e">900 g</span></p>
-<button type="button" data-add="koy" aria-label="Ekşi mayalı köy ekmeği, sepete ekle" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; margin-top: 10px; align-self: flex-start; padding: 0 20px">Sepete ekle</button>
+<section id="mayalar" style="max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) clamp(16px, 4vw, 56px)">
+<h2 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.08">Mayalarımız</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 48px 56px">
+<article style="flex: 1 1 300px; display: flex; flex-direction: column">
+<div style="height: clamp(230px, 26vw, 330px); display: flex; align-items: flex-end; justify-content: center; border-bottom: 14px solid #5a2a0c"><a href="yas-tatli-maya.html" aria-label="Yaş Tatlı Maya, ürün sayfası" style="display: flex; justify-content: center; align-items: flex-end; height: 92%"><img src="img/yas.webp" alt="Kâğıdı açılmış yaş maya kalıbı" style="display: block; max-width: 84%; max-height: 100%; width: auto; height: auto"></a></div>
+<div style="padding: 22px 0 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div><h3 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15"><a href="yas-tatli-maya.html" style="color: #40200b; text-decoration: none">Yaş Tatlı Maya</a></h3>
+<p style="margin: 6px 0 0; color: #6b3f1e">Taze, nemli maya</p>
+<p style="margin: 12px 0 0; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 28px">25 ₺</span><span style="color: #6b3f1e">42 g kalıp</span></p></div>
+<button type="button" data-add="yas" aria-label="Yaş Tatlı Maya, sepete ekle" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">Sepete ekle</button>
 </div>
 </article>
-<article style="scroll-snap-align: start; display: flex; flex-direction: column">
-<div style="height: 216px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 14px solid #5a2a0c"><img src="img/siyez.webp" alt="Yuvarlak siyez ekmeği" style="display: block; max-width: 84%; max-height: 190px; width: auto; height: auto"></div>
-<div style="padding: 18px 20px 0 0; display: flex; flex-direction: column; flex: 1; gap: 4px">
-<h3 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2">Siyez ekmeği</h3>
-<p style="margin: 0; font-size: 15px; color: #6b3f1e">Siyez unu, fındıksı tat</p>
-<p style="margin: auto 0 0; padding-top: 12px; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px">210 ₺</span><span style="font-size: 15px; color: #6b3f1e">800 g</span></p>
-<button type="button" data-add="siyez" aria-label="Siyez ekmeği, sepete ekle" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; margin-top: 10px; align-self: flex-start; padding: 0 20px">Sepete ekle</button>
-</div>
-</article>
-<article style="scroll-snap-align: start; display: flex; flex-direction: column">
-<div style="height: 216px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 14px solid #5a2a0c"><img src="img/cavdar.webp" alt="Oval çavdar ekmeği" style="display: block; max-width: 84%; max-height: 190px; width: auto; height: auto"></div>
-<div style="padding: 18px 20px 0 0; display: flex; flex-direction: column; flex: 1; gap: 4px">
-<h3 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2">Çavdar ekmeği</h3>
-<p style="margin: 0; font-size: 15px; color: #6b3f1e">Yoğun iç, koyu kabuk</p>
-<p style="margin: auto 0 0; padding-top: 12px; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px">190 ₺</span><span style="font-size: 15px; color: #6b3f1e">750 g</span></p>
-<button type="button" data-add="cavdar" aria-label="Çavdar ekmeği, sepete ekle" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; margin-top: 10px; align-self: flex-start; padding: 0 20px">Sepete ekle</button>
-</div>
-</article>
-<article style="scroll-snap-align: start; display: flex; flex-direction: column">
-<div style="height: 216px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 14px solid #5a2a0c"><img src="img/bugday.webp" alt="Tava ekmeği" style="display: block; max-width: 84%; max-height: 190px; width: auto; height: auto"></div>
-<div style="padding: 18px 20px 0 0; display: flex; flex-direction: column; flex: 1; gap: 4px">
-<h3 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2">Tam buğday tava ekmeği</h3>
-<p style="margin: 0; font-size: 15px; color: #6b3f1e">Yumuşak, tost için ideal</p>
-<p style="margin: auto 0 0; padding-top: 12px; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px">150 ₺</span><span style="font-size: 15px; color: #6b3f1e">700 g</span></p>
-<button type="button" data-add="bugday" aria-label="Tam buğday tava ekmeği, sepete ekle" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; margin-top: 10px; align-self: flex-start; padding: 0 20px">Sepete ekle</button>
-</div>
-</article>
-<article style="scroll-snap-align: start; display: flex; flex-direction: column">
-<div style="height: 216px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 14px solid #5a2a0c"><img src="img/baget.webp" alt="Baget" style="display: block; max-width: 84%; max-height: 190px; width: auto; height: auto"></div>
-<div style="padding: 18px 20px 0 0; display: flex; flex-direction: column; flex: 1; gap: 4px">
-<h3 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2">Ekşi mayalı baget</h3>
-<p style="margin: 0; font-size: 15px; color: #6b3f1e">İnce ve çıtır</p>
-<p style="margin: auto 0 0; padding-top: 12px; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px">80 ₺</span><span style="font-size: 15px; color: #6b3f1e">300 g</span></p>
-<button type="button" data-add="baget" aria-label="Ekşi mayalı baget, sepete ekle" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; margin-top: 10px; align-self: flex-start; padding: 0 20px">Sepete ekle</button>
+<article style="flex: 1 1 300px; display: flex; flex-direction: column">
+<div style="height: clamp(230px, 26vw, 330px); display: flex; align-items: flex-end; justify-content: center; border-bottom: 14px solid #5a2a0c"><a href="kuru-tatli-maya.html" aria-label="Kuru Tatlı Maya, ürün sayfası" style="display: flex; justify-content: center; align-items: flex-end; height: 92%"><img src="img/kuru.webp" alt="Kraft pakette kuru toz maya" style="display: block; max-width: 84%; max-height: 100%; width: auto; height: auto"></a></div>
+<div style="padding: 22px 0 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div><h3 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15"><a href="kuru-tatli-maya.html" style="color: #40200b; text-decoration: none">Kuru Tatlı Maya</a></h3>
+<p style="margin: 6px 0 0; color: #6b3f1e">Kurutulmuş toz maya</p>
+<p style="margin: 12px 0 0; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 28px">120 ₺</span><span style="color: #6b3f1e">100 g paket</span></p></div>
+<button type="button" data-add="kuru" aria-label="Kuru Tatlı Maya, sepete ekle" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">Sepete ekle</button>
 </div>
 </article>
 </div>
 </section>
-<section id="mayalar" style="background: #fbe0ae">
-<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 80px)">
-<h2 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.08">Mayalar</h2>
-<p style="margin: 10px 0 24px; max-width: 36em">Uzun mayalanan ekmek için ekşi maya, aynı gün pişecek hamur için yaş maya seç.</p>
-<div tabindex="0" role="group" aria-label="Ürün rafı" style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 8px">
-<article style="scroll-snap-align: start; display: flex; flex-direction: column">
-<div style="height: 216px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 14px solid #5a2a0c"><img src="img/kavanoz.webp" alt="Kavanozda kabarcıklı ekşi maya" style="display: block; max-width: 84%; max-height: 190px; width: auto; height: auto"></div>
-<div style="padding: 18px 20px 0 0; display: flex; flex-direction: column; flex: 1; gap: 4px">
-<h3 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2">Canlı ekşi maya</h3>
-<p style="margin: 0; font-size: 15px; color: #6b3f1e">Beslenmiş, kullanıma hazır</p>
-<p style="margin: auto 0 0; padding-top: 12px; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px">180 ₺</span><span style="font-size: 15px; color: #6b3f1e">250 g kavanoz</span></p>
-<button type="button" data-add="kavanoz" aria-label="Canlı ekşi maya, sepete ekle" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; margin-top: 10px; align-self: flex-start; padding: 0 20px">Sepete ekle</button>
-</div>
-</article>
-<article style="scroll-snap-align: start; display: flex; flex-direction: column">
-<div style="height: 216px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 14px solid #5a2a0c"><img src="img/kuru.webp" alt="Kraft pakette kuru ekşi maya" style="display: block; max-width: 84%; max-height: 190px; width: auto; height: auto"></div>
-<div style="padding: 18px 20px 0 0; display: flex; flex-direction: column; flex: 1; gap: 4px">
-<h3 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2">Kuru ekşi maya</h3>
-<p style="margin: 0; font-size: 15px; color: #6b3f1e">Dolapta aylarca durur</p>
-<p style="margin: auto 0 0; padding-top: 12px; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px">120 ₺</span><span style="font-size: 15px; color: #6b3f1e">100 g paket</span></p>
-<button type="button" data-add="kuru" aria-label="Kuru ekşi maya, sepete ekle" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; margin-top: 10px; align-self: flex-start; padding: 0 20px">Sepete ekle</button>
-</div>
-</article>
-<article style="scroll-snap-align: start; display: flex; flex-direction: column">
-<div style="height: 216px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 14px solid #5a2a0c"><img src="img/yas.webp" alt="Kâğıdı açılmış yaş maya kalıbı" style="display: block; max-width: 84%; max-height: 190px; width: auto; height: auto"></div>
-<div style="padding: 18px 20px 0 0; display: flex; flex-direction: column; flex: 1; gap: 4px">
-<h3 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2">Yaş maya</h3>
-<p style="margin: 0; font-size: 15px; color: #6b3f1e">Hızlı kabarır, poğaça ve pide için</p>
-<p style="margin: auto 0 0; padding-top: 12px; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px">25 ₺</span><span style="font-size: 15px; color: #6b3f1e">42 g kalıp</span></p>
-<button type="button" data-add="yas" aria-label="Yaş maya, sepete ekle" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; margin-top: 10px; align-self: flex-start; padding: 0 20px">Sepete ekle</button>
-</div>
-</article>
-</div>
-</div>
-</section>
-<section id="olcu" style="background: #5a2a0c; color: #ffffff">
-<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); padding-top: clamp(48px, 6vw, 88px); padding-bottom: clamp(48px, 6vw, 88px); display: flex; flex-wrap: wrap; gap: 36px 72px">
-<div style="flex: 1 1 320px">
-<h2 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.08">Ne kadar maya lazım?</h2>
-<label for="un" style="display: block; margin-top: 24px">Un miktarı: <strong><span id="un-g">500</span> g</strong></label>
-<input id="un" type="range" min="250" max="2000" step="50" value="500" style="width: 100%; height: 44px; margin: 4px 0 16px; accent-color: #f2b04e">
-<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" aria-pressed="true" data-pick="y_canli" style="flex: 1 1 150px; min-height: 64px; padding: 10px 16px; text-align: left; border: 2px solid #f2b04e; border-radius: 6px; cursor: pointer; font: 600 17px/1.3 Figtree, sans-serif">Canlı ekşi maya<span style="display: block; font-size: 15px; font-weight: 400">Yavaş</span></button><button type="button" aria-pressed="false" data-pick="y_kuru" style="flex: 1 1 150px; min-height: 64px; padding: 10px 16px; text-align: left; border: 2px solid #f2b04e; border-radius: 6px; cursor: pointer; font: 600 17px/1.3 Figtree, sans-serif">Kuru ekşi maya<span style="display: block; font-size: 15px; font-weight: 400">Yavaş</span></button><button type="button" aria-pressed="false" data-pick="y_yas" style="flex: 1 1 150px; min-height: 64px; padding: 10px 16px; text-align: left; border: 2px solid #f2b04e; border-radius: 6px; cursor: pointer; font: 600 17px/1.3 Figtree, sans-serif">Yaş maya<span style="display: block; font-size: 15px; font-weight: 400">Hızlı</span></button></div>
-</div>
-<div style="flex: 1 1 320px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
-<div aria-live="polite" style="display: flex; flex-wrap: wrap; gap: 20px"><div style="flex: 1 1 92px"><div style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05; color: #f2b04e"><span id="maya-g">100 g</span></div><div>maya</div></div><div style="flex: 1 1 92px"><div style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05; color: #f2b04e"><span id="su-g">340 g</span></div><div>su</div></div><div style="flex: 1 1 92px"><div style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05; color: #f2b04e"><span id="tuz-g">10 g</span></div><div>tuz</div></div></div>
-<p style="margin: 0; font-size: 19px"><span id="sure">Oda sıcaklığında 4–6 saat kabart, sonra bir gece buzdolabında beklet.</span></p>
-<p style="margin: 0; font-size: 15px; color: #fbe0ae">Ölçüler yaklaşıktır; unun cinsine ve mutfağın sıcaklığına göre değişir.</p>
-</div>
+<section id="kullanim" style="background: #5a2a0c; color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) clamp(16px, 4vw, 56px)">
+<h2 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.08">Nasıl kullanılır?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 72px; margin-top: 28px"><div style="flex: 1 1 320px"><h3 style="margin: 0 0 10px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px; color: #f2b04e">Yaş Tatlı Maya</h3><p style="margin: 0">[500 g un için maya ölçüsü]<br>[Suyla açma ya da una katma]<br>[Mayalanma süresi]</p></div><div style="flex: 1 1 320px"><h3 style="margin: 0 0 10px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px; color: #f2b04e">Kuru Tatlı Maya</h3><p style="margin: 0">[500 g un için maya ölçüsü]<br>[Suyla açma ya da una katma]<br>[Mayalanma süresi]</p></div></div>
 </div>
 </section>
 </main>
 <footer style="background: #f2b04e">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); padding-top: 56px; padding-bottom: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 72px">
 <img src="img/logo.webp" alt="Ekmek ve Maya" style="display: block; width: 210px; height: auto">
-<div style="flex: 1 1 200px"><h2 style="margin: 0 0 8px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 22px">Fırın</h2><p style="margin: 0">[Adres]<br>[Çalışma saatleri]</p></div>
+<div style="flex: 1 1 200px"><h2 style="margin: 0 0 8px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 22px">Adres</h2><p style="margin: 0">[Adres]<br>[Çalışma saatleri]</p></div>
 <div style="flex: 1 1 200px"><h2 style="margin: 0 0 8px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 22px">İletişim</h2><p style="margin: 0">[Telefon]<br>[E-posta]</p></div>
 <div style="flex: 1 1 200px"><h2 style="margin: 0 0 8px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 22px">Sipariş</h2><p style="margin: 0">[Teslimat bölgeleri]<br>[İade koşulları]</p></div>
 </div>
