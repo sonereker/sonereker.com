@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ödeme, Ekmek ve Maya</title>
+<meta name="description" content="Ekşi mayalı ekmekler ve mayalar.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Young+Serif&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5a2a0c}a:hover{color:#8a4512}
+button:hover{filter:brightness(1.12)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #b3541e;outline-offset:3px}
+@media (max-width:640px){.nav{order:3;flex-basis:100% !important;justify-content:space-between !important}}
+dialog{margin:0 0 0 auto;width:100%;max-width:430px;height:100%;max-height:none;box-sizing:border-box;border:0;padding:24px;background:#fff;color:#40200b;overflow-y:auto}
+dialog::backdrop{background:rgba(64,32,11,.55)}
+dialog h2{margin:0;font:400 30px/1.2 'Young Serif',Georgia,serif}
+.top,.sum{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.top button{min-height:44px;padding:0 12px;border:0;background:transparent;color:#5a2a0c;font:600 16px/1 Figtree,sans-serif;cursor:pointer}
+.line{display:flex;gap:14px;align-items:center;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #ecd3a4}
+.line img{width:84px;height:68px;object-fit:contain;flex:none}.line>div{flex:1;min-width:0}.line b{display:block;font-weight:600;line-height:1.3;margin-bottom:8px}
+.num{font:400 20px/1.2 'Young Serif',Georgia,serif;white-space:nowrap}.sum .num{font-size:30px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid #5a2a0c;border-radius:6px}.qty span{min-width:24px;text-align:center;font-weight:600}
+.qty button{width:44px;height:44px;border:0;background:transparent;color:#40200b;font:600 20px/1 Figtree,sans-serif;cursor:pointer}
+.go{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:6px;background:#5a2a0c;color:#fff;font-weight:600;text-decoration:none}.go:hover{color:#fff;filter:brightness(1.12)}
+button:disabled{opacity:.5;cursor:not-allowed}
+[data-pick]{background:transparent;color:#5a2a0c}[data-pick][aria-pressed=true]{background:#5a2a0c;color:#fff}[data-pick^=y_]{color:#fff}[data-pick^=y_][aria-pressed=true]{background:#f2b04e;color:#40200b}
+</style>
+</head>
+<body>
+<div style="background: #ffffff; color: #40200b; font: 400 17px/1.55 Figtree, system-ui, sans-serif; overflow-x: clip">
+<p style="margin: 0; padding: 8px 16px; background: #40200b; color: #ffffff; text-align: center; font-size: 15px">Tasarım önizlemesi: ürünler ve fiyatlar örnektir, sipariş alınmaz.</p>
+<header style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 36px">
+<a href="./" id="ust" style="display: block; flex: none"><img src="img/logo.webp" alt="Ekmek ve Maya, ana sayfa" style="display: block; width: 104px; height: auto"></a>
+<nav class="nav" aria-label="Ana menü" style="flex: 1 1 300px; display: flex; gap: 32px"><a href="./#ekmekler" style="text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">Ekmekler</a><a href="./#mayalar" style="text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">Mayalar</a><a href="./#olcu" style="text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">Maya ölçüsü</a></nav>
+<a href="./" style="margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; font-weight: 500">Alışverişe dön</a>
+</header>
+<main style="display: flex; flex-wrap: wrap">
+<form id="odeme" style="flex: 1.5 1 340px; box-sizing: border-box; min-width: 0; padding: clamp(32px, 4vw, 64px) clamp(16px, 4vw, 64px); display: flex; flex-direction: column; gap: 36px">
+<h1 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.08">Siparişi tamamla</h1>
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0"><legend style="padding: 0; margin-bottom: 16px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px">Teslimat</legend><div style="display: flex; flex-wrap: wrap; gap: 12px"><label for="t1" style="flex: 1 1 240px; display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1.5px solid #a9773f; border-radius: 6px; cursor: pointer"><input id="t1" type="radio" name="t" checked style="width: 20px; height: 20px; margin: 3px 0 0; flex: none; accent-color: #5a2a0c"><span><strong style="font-weight: 600">Adrese teslim</strong><br><span style="font-size: 15px; color: #6b3f1e">[Teslimat bölgesi ve süresi]</span></span></label><label for="t2" style="flex: 1 1 240px; display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1.5px solid #a9773f; border-radius: 6px; cursor: pointer"><input id="t2" type="radio" name="t"  style="width: 20px; height: 20px; margin: 3px 0 0; flex: none; accent-color: #5a2a0c"><span><strong style="font-weight: 600">Fırından al</strong><br><span style="font-size: 15px; color: #6b3f1e">[Adres]</span></span></label></div></fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0"><legend style="padding: 0; margin-bottom: 16px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px">Bilgilerin</legend><div style="display: flex; flex-wrap: wrap; gap: 16px"><div style="flex: 1 1 220px; min-width: 0"><label for="ad" style="display: block; font-weight: 500; margin-bottom: 6px">Ad soyad</label><input id="ad" type="text" style="width: 100%; height: 50px; box-sizing: border-box; padding: 0 14px; border: 1.5px solid #a9773f; border-radius: 6px; background: #ffffff; color: #40200b; font: 400 16px/1 Figtree, sans-serif"></div><div style="flex: 1 1 220px; min-width: 0"><label for="tel" style="display: block; font-weight: 500; margin-bottom: 6px">Telefon</label><input id="tel" type="tel" style="width: 100%; height: 50px; box-sizing: border-box; padding: 0 14px; border: 1.5px solid #a9773f; border-radius: 6px; background: #ffffff; color: #40200b; font: 400 16px/1 Figtree, sans-serif"></div><div style="flex: 1 1 100%; min-width: 0"><label for="adres" style="display: block; font-weight: 500; margin-bottom: 6px">Adres</label><input id="adres" type="text" style="width: 100%; height: 50px; box-sizing: border-box; padding: 0 14px; border: 1.5px solid #a9773f; border-radius: 6px; background: #ffffff; color: #40200b; font: 400 16px/1 Figtree, sans-serif"></div><div style="flex: 1 1 220px; min-width: 0"><label for="ilce" style="display: block; font-weight: 500; margin-bottom: 6px">İlçe</label><input id="ilce" type="text" style="width: 100%; height: 50px; box-sizing: border-box; padding: 0 14px; border: 1.5px solid #a9773f; border-radius: 6px; background: #ffffff; color: #40200b; font: 400 16px/1 Figtree, sans-serif"></div><div style="flex: 1 1 220px; min-width: 0"><label for="il" style="display: block; font-weight: 500; margin-bottom: 6px">İl</label><input id="il" type="text" style="width: 100%; height: 50px; box-sizing: border-box; padding: 0 14px; border: 1.5px solid #a9773f; border-radius: 6px; background: #ffffff; color: #40200b; font: 400 16px/1 Figtree, sans-serif"></div></div></fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0"><legend style="padding: 0; margin-bottom: 16px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 26px">Ödeme</legend><div style="display: flex; flex-wrap: wrap; gap: 12px"><label for="o1" style="flex: 1 1 240px; display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1.5px solid #a9773f; border-radius: 6px; cursor: pointer"><input id="o1" type="radio" name="o" checked style="width: 20px; height: 20px; margin: 3px 0 0; flex: none; accent-color: #5a2a0c"><span><strong style="font-weight: 600">Kredi veya banka kartı</strong><br><span style="font-size: 15px; color: #6b3f1e">Kart bilgisi sonraki adımda, güvenli ödeme sayfasında</span></span></label><label for="o2" style="flex: 1 1 240px; display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1.5px solid #a9773f; border-radius: 6px; cursor: pointer"><input id="o2" type="radio" name="o"  style="width: 20px; height: 20px; margin: 3px 0 0; flex: none; accent-color: #5a2a0c"><span><strong style="font-weight: 600">Kapıda ödeme</strong><br><span style="font-size: 15px; color: #6b3f1e">Nakit veya kart</span></span></label></div></fieldset>
+<button type="submit" id="gonder" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: #5a2a0c; color: #ffffff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; min-height: 56px; font-size: 18px; align-self: flex-start; padding: 0 32px">Ödemeye geç</button>
+<p id="bilgi" role="status" style="margin: 0; font-weight: 600"></p>
+</form>
+<aside aria-label="Sipariş özeti" style="flex: 1 1 340px; box-sizing: border-box; min-width: 0; background: #fbe0ae; padding: clamp(32px, 4vw, 64px) clamp(16px, 4vw, 56px); display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 30px">Sepetin</h2>
+<div id="ozet"></div>
+</aside>
+</main>
+<footer style="background: #f2b04e">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); padding-top: 56px; padding-bottom: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 72px">
+<img src="img/logo.webp" alt="Ekmek ve Maya" style="display: block; width: 210px; height: auto">
+<div style="flex: 1 1 200px"><h2 style="margin: 0 0 8px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 22px">Fırın</h2><p style="margin: 0">[Adres]<br>[Çalışma saatleri]</p></div>
+<div style="flex: 1 1 200px"><h2 style="margin: 0 0 8px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 22px">İletişim</h2><p style="margin: 0">[Telefon]<br>[E-posta]</p></div>
+<div style="flex: 1 1 200px"><h2 style="margin: 0 0 8px; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 22px">Sipariş</h2><p style="margin: 0">[Teslimat bölgeleri]<br>[İade koşulları]</p></div>
+</div>
+</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
