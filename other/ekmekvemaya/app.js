@@ -1,6 +1,6 @@
 const PRODUCTS = {
-  yas: ['Yaş Tatlı Maya', 'kavanoz', 300],
-  kuru: ['Kuru Tatlı Maya', 'kavanoz', 300],
+  yas: ['Yaş Tatlı Maya', 'paket', 300],
+  kuru: ['Kuru Tatlı Maya', 'paket', 300],
 };
 const WHATSAPP = '905356884785';
 const KEY = 'ekmekvemaya-sepet';
@@ -36,7 +36,7 @@ function change(key, by) {
   render();
 }
 
-const lineHtml = (l, controls) => `<div class="line"><img src="img/${l.id}.webp" alt=""><div><b>${l.name}</b>${
+const lineHtml = (l, controls) => `<div class="line"><img src="img/${l.id}.webp?v=2" alt=""><div><b>${l.name}</b>${
   controls
     ? `<span class="qty"><button type="button" data-by="-1" data-key="${l.id}" aria-label="${l.name}, azalt">−</button><span>${l.n}</span><button type="button" data-by="1" data-key="${l.id}" aria-label="${l.name}, artır">+</button></span>`
     : `${l.n} adet, ${l.size}`
